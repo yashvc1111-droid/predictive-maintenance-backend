@@ -1,0 +1,47 @@
+# Build output
+target/
+*.class
+*.jar
+!.mvn/wrapper/*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Secrets and local config - never commit these
+.env
+*.pem
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Python (ml-service)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Trained model files (large / private) - keep the folder, not the file
+ml-service/model/*
+!ml-service/model/.gitkeep
+# Exclude Python ML service from this Java-only repository
+ml-service/
+
+# Environment files
+.env.*
+!.env.example
+
+# Java build files
+target/
+
+# Logs
+*.log
+
+# IDE files
+.idea/
+.vscode/

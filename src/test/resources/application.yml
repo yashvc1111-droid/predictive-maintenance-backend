@@ -1,0 +1,5 @@
+# Used only by the tests. Real configuration lives in src/main/resources/application.yml.
+# The values below are dummy test values, not real secrets.
+app:
+  jwt:
+    secret: test-only-secret-test-only-secret-0123456789

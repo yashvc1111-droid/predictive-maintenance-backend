@@ -1,0 +1,42 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: predictive-maintenance-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/pdm}
+    username: ${DB_USERNAME:pdm}
+    password: ${DB_PASSWORD}          # required: no default on purpose
+  jpa:
+    open-in-view: false               # DTO mapping happens inside service transactions
+    hibernate:
+      ddl-auto: validate              # Flyway owns the schema; Hibernate only checks it matches
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+
+app:
+  alert:
+    # An alert is created when predictedRul is BELOW rul-threshold.
+    rul-threshold: ${ALERT_RUL_THRESHOLD:30}
+    # Severity bands (RUL strictly below the value):
+    #   < critical-below -> CRITICAL, < high-below -> HIGH,
+    #   < medium-below -> MEDIUM, otherwise LOW (down to the threshold)
+    critical-below: ${ALERT_CRITICAL_BELOW:10}
+    high-below: ${ALERT_HIGH_BELOW:20}
+    medium-below: ${ALERT_MEDIUM_BELOW:25}
+  jwt:
+    secret: ${JWT_SECRET}             # required, at least 32 characters
+    expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+  ml:
+    enabled: ${ML_ENABLED:false}      # phase 2: call the FastAPI service when predictedRul is missing
+    base-url: ${ML_BASE_URL:http://localhost:8000}
+    timeout-ms: ${ML_TIMEOUT_MS:5000}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
